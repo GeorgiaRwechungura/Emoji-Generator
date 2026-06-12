@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Mood Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+        }       
+        .container {
+            text-align: center;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .emoji {
+            font-size: 100px;
+            margin: 20px 0;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+        }   </style>
+        
+         
+</head>
+<body>
+    <div class="container">
+        <h1>Emoji Mood Generator</h1>
+        <input type="text" id="moodInput" placeholder="Type your mood here" />
+        <button id="generateBtn">Generate Emoji</button>
+        <div class="emoji" id="emojiDisplay">🙂</div>
+    </div>
+
+    <script>
+        const moodInput = document.getElementById('moodInput');
+        const generateBtn = document.getElementById('generateBtn');
+        const emojiDisplay = document.getElementById('emojiDisplay');
+
+        const moodMap = {
+            happy: '😄',
+            sad: '😢',
+            angry: '😠',
+            excited: '🤩',
+            tired: '😴',
+            love: '😍',
+            surprised: '😮',
+            bored: '😐',
+            anxious: '😰',
+            calm: '😌',
+            confused: '🤔',
+            silly: '😜',
+            grateful: '🙏',
+            hopeful: '🌈'
+        };
+
+        function generateEmoji() {
+            const mood = moodInput.value.trim().toLowerCase();
+            if (!mood) {
+                emojiDisplay.textContent = '🙂';
+                return;
+            }
+
+            emojiDisplay.textContent = moodMap[mood] || '❓';
+        }
+
+        generateBtn.addEventListener('click', generateEmoji);
+        moodInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                generateEmoji();
+            }
+        });
+    </script>
+
+</body>
+</html>
